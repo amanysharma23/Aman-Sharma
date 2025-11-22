@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      background-color: skyblue;
+      margin: 0;
+      overflow: hidden;
+    }
+    .road {
+      background-color: gray;
+      height: 300px;
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      border-top: 5px solid black;
+      border-bottom: 5px solid black;
+    }
+    .line {
+      height: 20px;
+      background: repeating-linear-gradient(
+        to right,
+        white 0,
+        white 40px,
+        transparent 40px,
+        transparent 80px
+      );
+      position: absolute;
+      top: 45px;
+      width: 100%;
+
+    }
+
+    .strip {
+      height: 20px;
+      background: repeating-linear-gradient(
+        to right,
+        white 0,
+        white 40px,
+        transparent 40px,
+        transparent 80px
+      );
+      position: absolute;
+      top: 185px;
+      width: 100%;
+    }
+     
+    .border{
+      border-collapse: 50px; 
+    }
+
+    :root{
+      --car-width: 300px;
+      --car-height: 150px;
+      --primary: #e63946;
+      --primary-dark: #b2222f;
+      --glass: rgba(255,255,255,0.9);
+      --tire: #222;
+      --rim: #cfcfcf;
+    }
+
+
+    html,body{height:100%;}
+    body{
+      margin:0;display:flex;align-items:center;justify-content:center;
+      background: linear-gradient(180deg,#a8dadc 0%, #f1faee 60%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      padding:40px;
+    }
+
+    
+    .car-stage{
+      width: min(var(--car-width), 92vw);
+      height: calc(var(--car-height) + 120px);
+      position:relative;
+    }
+
+    .road{
+      position:absolute;left:0;right:0;bottom:24px;height:300px;
+      display:flex;align-items:center;justify-content:center;pointer-events:none;
+      z-index: -1;
+    }
+
+    .road:before{
+      content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(#3a3a3a,#2d2d2d);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.25) inset;
+    }
+
+    
+    .car{
+      width:100%;max-width:var(--car-width);height:var(--car-height);position:absolute;left:50%;transform:translateX(-50%);bottom:80px;display:block;
+      filter: drop-shadow(0 18px 18px rgba(0,0,0,0.25));
+      animation: bob 3s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes bob{
+      0%,100%{transform:translateX(-50%) translateY(0)}
+      50%{transform:translateX(-50%) translateY(-6px)}
+    }
+
+   
+    .car .body{position:absolute;left:6%;right:6%;top:30%;height:48%;background:linear-gradient(180deg,var(--primary),var(--primary-dark));border-radius:30px 30px 18px 18px;border:6px solid rgba(0,0,0,0.06);}
+
+    
+    .car .roof{position:absolute;left:28%;top:-6%;width:44%;height:75%;background:linear-gradient(180deg,#bde0fe,#90caf9);border-radius:18px 18px 6px 6px;transform:skewX(-6deg);box-shadow:inset 0 -6px 14px rgba(0,0,0,0.08);}
+
+
+    .car .window{position:absolute;left:32%;top:6%;width:38%;height:46%;background:linear-gradient(180deg,#dff2ff,#bfe6ff);border-radius:8px;border:3px solid rgba(255,255,255,0.35);backdrop-filter: blur(6px);}
+
+   
+    .door-line{position:absolute;left:50%;top:42%;height:32%;width:2px;background:rgba(255,255,255,0.06);transform:translateX(-50%);}
+
+    
+    .headlight{position:absolute;width:60px;height:36px;border-radius:30px;background:linear-gradient(90deg,#fff8b0,#ffd54a);top:46%;left:-1.5%;transform:rotate(-6deg);box-shadow:0 4px 18px rgba(255,215,100,0.35)}
+
+
+    .taillight{position:absolute;width:48px;height:28px;border-radius:20px;background:linear-gradient(90deg,#ff6b6b,#c21807);top:46%;right:-1.5%;transform:rotate(6deg);box-shadow:0 4px 14px rgba(255,80,80,0.18)}
+
+   
+    .grill{position:absolute;left:2%;top:54%;width:14%;height:20%;background:linear-gradient(180deg,#f6f6f6,#ddd);border-radius:6px;padding:6px;box-sizing:border-box;border:1px solid rgba(0,0,0,0.05)}
+
+
+    .grill:before{display:block;height:100%;background:repeating-linear-gradient(90deg,#cfcfcf 0 6px,#eee 6px 12px);border-radius:3px}
+
+   
+    .wheel{position:absolute;bottom:-16px;width:90px;height:90px;border-radius:50%;background:var(--tire);left:16%;transform-origin:center center;box-shadow:0 8px 18px rgba(0,0,0,0.35) inset}
+
+
+    .wheel.rear{left:66%}
+
+
+    .wheel .rim{position:absolute;inset:18px;border-radius:50%;background:linear-gradient(180deg,var(--rim),#9a9a9a);display:flex;align-items:center;justify-content:center}
+
+
+    .wheel, .wheel .rim{animation: spin 1.2s linear infinite}
+    @keyframes spin{to{transform:rotate(1turn)}}
+
+  
+    .stripe{position:absolute;left:12%;top:38%;width:76%;height:6px;background:linear-gradient(90deg,rgba(255,255,255,0.25),rgba(255,255,255,0));border-radius:6px}
+
+
+    .door-handle{position:absolute;width:46px;height:8px;background:rgba(0,0,0,0.12);border-radius:8px;top:56%;left:46%;transform:translateX(-50%)}
+
+   
+    .car-shadow{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:70%;height:26px;background:radial-gradient(ellipse at center, rgba(0,0,0,0.28), rgba(0,0,0,0.06) 60%);filter:blur(6px);border-radius:50%}
+
+  </style>
+</head>
+<body>
+<marquee direction="right" scrollamount="50">
+
+  <div class="car-stage"> 
+
+    <div class="car">
+      <div class="body"></div>
+      <div class="roof"></div>
+      <div class="window"></div>
+      <div class="door-line" style="left:40%"></div>
+      <div class="door-line" style="left:62%"></div>
+      <div class="headlight"></div>
+      <div class="taillight"></div>
+      <div class="grill"></div>
+      <div class="stripe"></div>
+      <div class="door-handle"></div>
+
+      <div class="wheel front" style="left:14%;">
+        <div class="rim"></div>
+      </div>
+
+      <div class="wheel rear" style="left:66%;">
+        <div class="rim"></div>
+      </div>
+
+    </div>
+
+    <div class="car-shadow"></div>
+
+    <!-- <div class="road"></div> -->
+  </div>
+</marquee>
+
+  <!-- <h1 align="left" style="font-size: 20px;">F1 CAR</h1> -->
+  <div class="road">
+    <div class="line"></div>
+    <div class="strip"></div>
+    <div class="border"></div>
+    <!-- <marquee behavior="scroll" direction="left" scrollamount="50">
+      <div class="tractor"><img src="C:\Users\Aman Sharma\Downloads\yoo.png"></div>
+    </marquee> -->
+  </div>
+
+</body>
+</html>
